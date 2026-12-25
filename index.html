@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Auzan ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+* {box-sizing:border-box;margin:0;padding:0}
+body {font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#091426,#14294a,#233f65);color:white;overflow:hidden}
+.slide {display:none;height:100dvh;width:100%;padding:25px 18px;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;overflow-y:auto}
+.slide.active {display:flex;animation:appear .6s ease}
+@keyframes appear {from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+h1,h2 {font-family:'Playfair Display',serif}
+h1 {font-size:clamp(32px,7vw,55px);margin:12px 0}
+h2 {font-size:clamp(25px,5vw,37px);margin-bottom:12px}
+p {line-height:1.7}
+.small {font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#9db7d8}
+.subtitle {color:#b5c9e4;margin-bottom:20px}
+.main-btn {background:#dce8f5;color:#10223d;padding:13px 28px;border-radius:30px;margin-top:20px;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:.3s;box-shadow:0 7px 20px #00000030;flex-shrink:0}
+.main-btn:hover {transform:translateY(-3px)}
+.gift {font-size:90px;cursor:pointer;animation:bounce 1.8s infinite;background:none;border:none;line-height:1.2}
+@keyframes bounce {0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-15px) rotate(4deg)}}
+.cover-photo {width:min(170px,35dvh);aspect-ratio:1;object-fit:cover;border-radius:22px;border:3px solid #c5d9f0;box-shadow:0 0 25px #a9c9ff66;margin:12px auto}
+#slide1,#slide5,#slide10 {justify-content:safe center}
+.pin-input {margin-top:20px;padding:14px;border:2px solid #9db7d8;border-radius:15px;text-align:center;font-size:22px;letter-spacing:7px;width:210px;outline:none;background:#f4f8ff}
+.error {color:#ffb8c9;margin-top:10px;font-size:13px;min-height:20px}
+.heart {position:fixed;top:110%;z-index:20;color:white;font-size:25px;pointer-events:none;animation:floatHeart 4s linear forwards;text-shadow:0 0 15px #dce8f5}
+@keyframes floatHeart {0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-120vh) rotate(360deg);opacity:0}}
+.cake-area {margin:20px auto 10px;width:230px;height:230px;flex-shrink:0}
+.candles {display:flex;justify-content:center;gap:25px;height:65px;position:relative;z-index:3}
+.candle {width:12px;height:52px;background:repeating-linear-gradient(45deg,#fff 0 5px,#9db7d8 5px 10px);border-radius:4px;position:relative;cursor:pointer;border:0}
+.flame {position:absolute;width:13px;height:20px;background:radial-gradient(#fff8ae,#ffae42,#ff704e);border-radius:50% 50% 40% 40%;top:-21px;left:-1px;animation:flicker .3s infinite alternate;box-shadow:0 0 15px #ffb84d}
+@keyframes flicker {from{transform:scale(1) rotate(-5deg)}to{transform:scale(.85) rotate(5deg)}}
+.cake-layer {margin:auto;border-radius:12px 12px 7px 7px;position:relative;box-shadow:inset 0 -6px 0 #00000015,0 5px 10px #00000025}
+.layer1 {width:95px;height:45px;background:#d7e5f5}
+.layer2 {width:155px;height:50px;background:#7899c0}
+.layer3 {width:215px;height:55px;background:#29466b}
+.icing {height:13px;background:white;border-radius:50%;position:absolute;width:100%;top:0}
+.cake-base {background:#9db7d8;height:12px;width:225px;border-radius:50%;margin:auto}
+.message-card {background:#f4f8ff;color:#172b4d;max-width:450px;padding:30px 25px;border-radius:22px;line-height:1.9;box-shadow:0 12px 40px #00000025;flex-shrink:0}
+.flower-container {display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:25px 0}
+.flower {background:#f4f8ff;color:#172b4d;width:105px;height:125px;border-radius:20px;display:flex;justify-content:center;align-items:center;flex-direction:column;cursor:pointer;transition:.3s;border:none}
+.flower:hover {transform:translateY(-8px) rotate(-3deg)}
+.flower span {font-size:55px}
+.flower small {margin-top:7px;color:#7891b0}
+.photo-popup {position:fixed;inset:0;z-index:40;background:#091426ee;display:none;align-items:center;justify-content:center;padding:20px}
+.photo-popup.show {display:flex}
+.popup-content {background:#f4f8ff;color:#172b4d;border-radius:20px;padding:15px;max-width:340px;width:100%}
+.popup-content img {width:100%;height:min(330px,50dvh);object-fit:cover;border-radius:13px}
+.popup-content button {margin-top:12px;background:#172b4d;color:white;padding:10px 25px;border-radius:20px;border:none;cursor:pointer}
+.memory-grid {width:min(700px,100%);display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:15px auto}
+.memory {aspect-ratio:1;background:#29466b;border:1px solid #9db7d8;border-radius:12px;overflow:hidden;cursor:pointer;position:relative}
+.memory img {width:100%;height:100%;object-fit:cover;display:none}
+.memory .cover {display:flex;align-items:center;justify-content:center;height:100%;font-size:28px}
+.memory.open img {display:block}
+.memory.open .cover {display:none}
+.counter {color:#b5c9e4;font-size:13px}
+.music-card {width:min(360px,100%);padding:25px;background:#f4f8ff;color:#172b4d;border-radius:25px;box-shadow:0 10px 30px #00000030}
+.album {width:180px;max-width:100%;aspect-ratio:1;margin:0 auto 20px;border-radius:20px;overflow:hidden;background:#29466b}
+.album img {width:100%;height:100%;object-fit:cover}
+.music-card audio {width:100%;margin-top:20px}
+.jar {width:180px;height:230px;border:5px solid #9db7d8;border-radius:30px 30px 45px 45px;background:#ffffff18;margin:25px auto;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:70px;box-shadow:inset 0 0 25px #c5d9f030;animation:bounce 2s infinite;flex-shrink:0;border-style:solid}
+.jar-lid {position:absolute;top:-17px;width:115px;height:20px;background:#9db7d8;border-radius:8px}
+.jar-note {background:#f4f8ff;color:#172b4d;padding:22px;width:min(340px,100%);border-radius:15px;margin:10px auto;animation:appear .5s}
+.hidden {display:none!important}
+@media(max-width:500px) {
+.memory-grid {grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px}
+.flower-container {gap:10px}
+.flower {width:90px}
+.cake-area {transform:scale(.88);margin:5px auto}
+}
+</style>
+</head>
+<body>
+
+<section class="slide active" id="slide1">
+<p class="small">A little surprise for you</p>
+<img class="cover-photo" src="foto/cover.jpg" alt="Foto cover Auzan">
+<h1>Something Special!</h1>
+<p class="subtitle">Ada hadiah kecil yang menunggumu...</p>
+<button class="gift" onclick="showPin()" aria-label="Buka kado">🎁</button>
+<p style="margin-top:20px">Tap the gift to open ♡</p>
+</section>
+
+<section class="slide" id="slide2">
+<div style="font-size:65px">🔐</div>
+<h2>Wait a minute!</h2>
+<p class="subtitle">Masukkan PIN rahasia untuk membuka hadiahmu.</p>
+<input class="pin-input" id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••••••">
+<button class="main-btn" onclick="checkPin()">Unlock ♡</button>
+<p class="error" id="pinError"></p>
+</section>
+
+<section class="slide" id="slide3">
+<p class="small">Congratulations!</p>
+<h1>You made it!</h1>
+<p class="subtitle">Masih ada satu hadiah lagi...</p>
+<button class="gift" onclick="openSecondGift()" aria-label="Buka kado kedua">🎁</button>
+<p style="margin-top:20px">Klik untuk membuka kadonya!</p>
+</section>
+
+<section class="slide" id="slide4">
+<p class="small">A special day for someone special</p>
+<h1>Happy Birthday Auzan!</h1>
+<p class="subtitle">23 December 2008 - 23 December 2026</p>
+<div class="cake-area">
+<div class="candles">
+<button class="candle" onclick="blowCandle(0)" aria-label="Padamkan lilin 1"><span class="flame" id="flame0"></span></button>
+<button class="candle" onclick="blowCandle(1)" aria-label="Padamkan lilin 2"><span class="flame" id="flame1"></span></button>
+<button class="candle" onclick="blowCandle(2)" aria-label="Padamkan lilin 3"><span class="flame" id="flame2"></span></button>
+</div>
+<div class="cake-layer layer1"><div class="icing"></div></div>
+<div class="cake-layer layer2"><div class="icing"></div></div>
+<div class="cake-layer layer3"><div class="icing"></div></div>
+<div class="cake-base"></div>
+</div>
+<p class="counter" id="candleText">Make a wish! Padamkan 3 lilinnya ♡</p>
+<p class="counter" id="candleCounter">0 / 3 lilin dipadamkan</p>
+<button class="main-btn hidden" id="cakeNext" onclick="goTo(5)">Continue ♡</button>
+</section>
+
+<section class="slide" id="slide5">
+<p class="small">A letter for you</p>
+<h2>Dear Auzan ♡</h2>
+<div class="message-card">
+<p>💌</p>
+<p>
+Happy 18th birthday, Auzan!!!
+wish u all the best, doa baikku selalu menyertaimu
+<br><br>
+mauu ceritaa sedikittt
+akuu bikinn iniii setelahh kitaaa ngopii ituu,
+jadii akuuu mauu ngirim bingung bgtt di kirim ga yaa,
+emannn soale lek ga di kirimm, udaa capee capee coding
+eh malahh km e ga lihat hehehe.
+sederhana tapii penuhhh berfikirrrrr wkwk
+<br><br>
+foto fotoo yangg adaa dii slide selanjutnya ituu fotoo yang adaa
+nde galerikuu, jadii seadanyaa yaa, kalauu yangg foto kmu pas kecil
+iku aku dapett darii ig ne ayahhmuu,
+aku bingung soalee mau di isi apaa,
+<br><br>
+ohh iyaa sekali lagiii
+selamat bertambah usiaa yaa auzan caesarian asyam al hazmi,
+smogaa segalaa urusanmuu selalu di permudahh,
+rezeki mu selalu lancar,
+kamuu sehatt selaluu dan
+semoga hal baik selalu beriringann sm kmu.
+<br><br>
+jangan lupaa untuk pulang ke yang menciptakanmu yaa,
+hrus tetep jadi laki laki manis yang kuat dann ceriaaaaaaaa,
+aku selalu bangga di setiap proses yang sudahh kamuu laluii
+sejauhh inii, i will always support u and i will always miss u.
+<br><br>
+jadi pribadii yang lebih baik lagi ya zann,
+dadi km iku ga gampang, aku yo ero lek km laki laki sg slalu mandiri,
+tapi aku jugaa salutt dan bangga bangett mbee kamuu.
+klo ada masalah iku crita, ojo tiba tiba diem,
+kasian org seng mbo diemin gatau apa apa
+dan jangan slalu gampang ngambil keputusan pas lagi emosi. i always here for u.
+<br><br>
+-a
+</p>
+</div>
+<button class="main-btn" onclick="goTo(6)">Next Surprise →</button>
+</section>
+
+<section class="slide" id="slide6">
+<p class="small">A little garden for you</p>
+<h2>Digital Flower 🌷</h2>
+<p class="subtitle">Ada 3 bunga dengan foto kecil di dalamnya.</p>
+<div class="flower-container">
+<button class="flower" onclick="showChildhood(0)"><span>🌷</span><small>Flower 01</small></button>
+<button class="flower" onclick="showChildhood(1)"><span>🌻</span><small>Flower 02</small></button>
+<button class="flower" onclick="showChildhood(2)"><span>🌹</span><small>Flower 03</small></button>
+</div>
+<p class="counter">Klik setiap bunga untuk melihat foto masa kecilmu ♡</p>
+<button class="main-btn" onclick="goTo(7)">Next Surprise →</button>
+</section>
+
+<section class="slide" id="slide7">
+<p class="small">18 little pieces of you</p>
+<h2>Memory Lane ♡</h2>
+<p class="subtitle">Klik setiap foto untuk melihat kenanganmu.</p>
+<div class="memory-grid" id="memoryGrid"></div>
+<p class="counter" id="memoryCounter">0 / 18 memories opened</p>
+<button class="main-btn" onclick="goTo(8)">Next Surprise →</button>
+</section>
+
+<section class="slide" id="slide8">
+<p class="small">A song for this special day</p>
+<h2>Music Time ♡</h2>
+<p class="subtitle">satu lagu yang menemanimu.</p>
+<div class="music-card">
+<div class="album"><img src="foto/cover.jpg" alt="Cover lagu Kasih Putih"></div>
+<h2 style="font-size:25px">Kasih Putih</h2>
+<p style="color:#7891b0">Glenn Fredly</p>
+<p style="font-size:12px;margin-top:12px;color:#7891b0">Listen and enjoy this little moment ♡</p>
+</div>
+<button class="main-btn" onclick="goTo(9)">Next Surprise →</button>
+</section>
+
+<section class="slide" id="slide9">
+<p class="small">Your final surprise</p>
+<h2>A Jar Full of Wishes ♡</h2>
+<p class="subtitle">18 little notes, 18 beautiful wishes for you.</p>
+<button class="jar" onclick="pickNote()" aria-label="Ambil pesan"><span class="jar-lid"></span>🫙</button>
+<p id="jarInstruction">Klik toplesnya untuk mengambil pesan!</p>
+<div class="jar-note hidden" id="jarNote">
+<p class="small" style="color:#7891b0">A little reminder for you</p>
+<h2 style="font-size:24px">♡</h2>
+<p id="noteText"></p>
+<button class="main-btn" id="noteButton" onclick="pickNote()">Ambil pesan lagi</button>
+</div>
+<p class="counter" id="noteCounter" style="margin-top:15px">0 / 18 notes opened</p>
+<button class="main-btn hidden" id="jarNext" onclick="goTo(10)">One Last Thing →</button>
+</section>
+
+<section class="slide" id="slide10">
+<div style="font-size:70px">💙</div>
+<p class="small">The end of our little surprise</p>
+<h1>Thank You, Auzan!</h1>
+<div class="message-card">
+<p>
+Terima kasih sudah membuka setiap hadiah kecil ini.
+<br><br>
+Semoga semua hal baik selalu datang kepadamu.
+Jangan lupa bahagia, jangan lupa tersenyum,
+dan jangan pernah berhenti menjadi orang hebat.
+<br><br>
+i always here for u.
+<br><br>
+Happy 18th Birthday!
+<br><br>
+Made with -A, just for u.
+</p>
+</div>
+<button class="main-btn" onclick="restart()">Replay our memories ↻</button>
+</section>
+
+<div class="photo-popup" id="photoPopup">
+<div class="popup-content">
+<img id="popupImage" alt="Foto Auzan">
+<p id="popupCaption" style="margin-top:10px">A little memory ♡</p>
+<button onclick="closePopup()">Close ♡</button>
+</div>
+</div>
+
+<!-- Satu lagu untuk semua slide -->
+<audio id="kasihPutih" src="./music.mp3/kasih-putih.mp3" loop preload="auto"></audio>
+
+<script>
+const openingSong = document.getElementById('kasihPutih');
+
+function goTo(number) {
+    document.querySelectorAll('.slide').forEach(slide => {
+        slide.classList.remove('active');
+    });
+    const slide = document.getElementById('slide' + number);
+    slide.classList.add('active');
+    slide.scrollTop = 0;
+}
+
+// Lagu mulai saat kado pertama diklik dan tetap looping.
+function showPin() {
+    openingSong.volume = 0.7;
+    openingSong.play().catch(error => console.log('Audio:', error));
+    goTo(2);
+    document.getElementById('pin').focus();
+}
+
+function checkPin() {
+    const pin = document.getElementById('pin').value;
+    if (pin === '23122008') {
+        goTo(3);
+        document.getElementById('pinError').textContent = '';
+    } else {
+        document.getElementById('pinError').textContent = 'PIN salah! Coba lagi ya ♡';
+        document.getElementById('pin').value = '';
+    }
+}
+document.getElementById('pin').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPin();
+});
+
+// Kado dan love
+function openSecondGift() {
+    goTo(4);
+    for (let i = 0; i < 35; i++) setTimeout(createHeart, i * 100);
+}
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '♡';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6500);
+}
+
+// Lilin
+let blownCandles = [false,false,false];
+function blowCandle(index) {
+    if (blownCandles[index]) return;
+    blownCandles[index] = true;
+    document.getElementById('flame' + index).style.display = 'none';
+    const count = blownCandles.filter(Boolean).length;
+    document.getElementById('candleCounter').textContent = count + ' / 3 lilin dipadamkan';
+    if (count === 3) {
+        document.getElementById('candleText').textContent = 'Yay! Semua lilin sudah padam. Happy Birthday! ♡';
+        document.getElementById('cakeNext').classList.remove('hidden');
+    } else {
+        document.getElementById('candleText').textContent = 'Good job! Matikan lilin berikutnya ♡';
+    }
+}
+
+// Foto masa kecil
+const childhoodPhotos = [
+    'foto/kecil1.jpg',
+    'foto/kecil2.jpg',
+    'foto/kecil3.jpg'
+];
+function showChildhood(index) {
+    showPhoto(childhoodPhotos[index], 'A little childhood memory ♡');
+}
+function showPhoto(src, caption) {
+    document.getElementById('popupImage').src = src;
+    document.getElementById('popupCaption').textContent = caption;
+    document.getElementById('photoPopup').classList.add('show');
+}
+function closePopup() {
+    document.getElementById('photoPopup').classList.remove('show');
+}
+
+// 18 foto memory
+const memoryGrid = document.getElementById('memoryGrid');
+let openedMemories = 0;
+for (let i = 1; i <= 18; i++) {
+    const card = document.createElement('button');
+    card.className = 'memory';
+    card.setAttribute('aria-label', 'Buka memory ' + i);
+    card.innerHTML = `
+        <div class="cover">♡</div>
+        <img src="foto/memory${i}.jpg" alt="Memory ${i}">
+    `;
+    card.onclick = function() {
+        if (!card.classList.contains('open')) {
+            card.classList.add('open');
+            openedMemories++;
+            document.getElementById('memoryCounter').textContent =
+                openedMemories + ' / 18 memories opened';
+        }
+        showPhoto('foto/memory' + i + '.jpg', 'Memory number ' + i + ' ♡');
+    };
+    memoryGrid.appendChild(card);
+}
+
+// 18 pesan toples
+const notes = [
+    "Kejarr mimpimuu sampaii berhasill yaaaaa!",
+    "jangann lupaa senyummm.",
+    "Semoga setiap langkah kecilmu membawa kebahagiaan besar.",
+    "i always miss u.",
+    "hal baik selaluu balik kepada orang yang slalu berbuat baikk.",
+    "bahagiaa teruss yaaaa.",
+    "masa depanmu menyimpan banyak hal indah.",
+    "Teruslah menjadi orang baik.",
+    "Jangan bandingkan perjalananmu dengan orang lain.",
+    "Semoga senyummu selalu punya alasan untuk muncul.",
+    "Kegagalan bukan akhir, melainkan bagian dari perjalanan.",
+    "Berikan dirimu kesempatan untuk tumbuh dan berkembang.",
+    "You deserve love, happiness, and peace.",
+    "Semoga semua doa baikmu menemukan jalannya.",
+    "Jangan lupa istirahat.",
+    "jadilah lebih baik dari sebelumnya.",
+    "Semoga umur barumu dipenuhi cerita yang menyenangkan.",
+    "Never stop being the wonderful person you are. Happy Birthday!"
+];
+let usedNotes = [];
+let noteBusy = false;
+function pickNote() {
+    if (noteBusy || usedNotes.length >= notes.length) return;
+    const available = notes.map((note,index) => index)
+        .filter(index => !usedNotes.includes(index));
+    const randomIndex = available[Math.floor(Math.random() * available.length)];
+    usedNotes.push(randomIndex);
+    noteBusy = true;
+    document.getElementById('jarNote').classList.add('hidden');
+    setTimeout(() => {
+        document.getElementById('noteText').textContent = notes[randomIndex];
+        document.getElementById('jarNote').classList.remove('hidden');
+        document.getElementById('noteCounter').textContent = usedNotes.length + ' / 18 notes opened';
+        document.getElementById('jarInstruction').textContent = 'Your little wish has arrived! ♡';
+        if (usedNotes.length === 18) {
+            document.getElementById('jarNext').classList.remove('hidden');
+            document.getElementById('noteButton').classList.add('hidden');
+        }
+        noteBusy = false;
+    },400);
+}
+function restart() {
+    openingSong.pause();
+    openingSong.currentTime = 0;
+    location.reload();
+}
+</script>
+</body>
+</html>
